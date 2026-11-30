@@ -1,4 +1,5 @@
 import os
+from datetime import datetime, timezone
 import tempfile
 import unittest
 from pathlib import Path
@@ -36,6 +37,8 @@ class AppTests(unittest.TestCase):
         items = self.client.get("/api/state").json()["items"]
         reminder = next(item for item in items if item["kind"] == "reminder")
         self.assertTrue(reminder["due"].endswith("+00:00"))
+        seconds = (datetime.fromisoformat(reminder["due"]) - datetime.now(timezone.utc)).total_seconds()
+        self.assertTrue(590 < seconds <= 600, seconds)
         self.assertTrue(self.client.post(f"/api/items/{reminder['id']}/complete").json()["done"])
 
     def test_invalid_pdf(self):
@@ -58,3 +61,11 @@ class AppTests(unittest.TestCase):
             self.assertEqual(self.send("Update my planner").status_code, 422)
         items = self.client.get("/api/state").json()["items"]
         self.assertFalse(any(i["title"] == "Uncommitted task" for i in items))
+
+    def test_tool_acknowledgment_requires_a_write(self):
+        responses = [{"content": "Saved preference."}, {"content": '{"title":"Morning meetings"}'}]
+        with patch.object(assistant, "MODE", "ollama"), patch.object(assistant, "generate", side_effect=responses):
+            result = self.send("Please save my preference for morning meetings")
+        self.assertEqual(result.status_code, 200)
+        items = self.client.get("/api/state").json()["items"]
+        self.assertTrue(any(i["title"] == "Morning meetings" and i["kind"] == "preference" for i in items))

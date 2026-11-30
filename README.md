@@ -51,7 +51,7 @@ For a quick demo without Ollama, set `ASSISTANT_MODE=demo` in `.env`. Try `Add t
 
 ## How it works
 
-- **Conversation and actions.** FastAPI sends recent conversation turns, active planner records, and the browser’s local time to Ollama. The model can request four validated tools to save a preference, add a task, set a reminder, or complete an item. Tool writes and chat history commit together. Successful tool replies display the stored values.
+- **Conversation and actions.** FastAPI sends recent conversation turns, active planner records, and the browser’s local time to Ollama. The model can request four validated tools to save a preference, add a task, set a reminder, or complete an item. Explicit commands use the same tools directly. The server parses reminder times from the user’s words. Tool writes and chat history commit together. Successful tool replies display the stored values.
 - **Document answers.** The API extracts PDF text by page, splits longer pages into overlapping chunks, and stores normalized 384-dimensional Sentence Transformers vectors with their source text. For each question, FAISS ranks the selected document’s chunks by inner product. The model receives up to three passages above the relevance threshold, and the UI displays page-level evidence.
 - **Persistence.** PostgreSQL or SQLite stores conversation turns, planner items, document chunks, and embeddings. For this single-user project, the retriever reconstructs a small FAISS index from stored vectors per question.
 - **Scope.** The app shares one workspace and binds to loopback by default. Reminder delivery is in-app. PDF uploads support selectable text, up to 10 MB and 100 pages.

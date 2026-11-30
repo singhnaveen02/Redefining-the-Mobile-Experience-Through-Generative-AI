@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#242035"><title>SOCBIZ · Personal assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<aside>
+  <a class="brand" href="#assistant"><span class="mark" aria-hidden="true">✳</span> SOCBIZ</a>
+  <nav aria-label="Workspace">
+    <button data-tab="assistant"><span aria-hidden="true">✳</span> Assistant</button>
+    <button data-tab="planner"><span aria-hidden="true">☷</span> Planner</button>
+    <button data-tab="library"><span aria-hidden="true">▤</span> Library</button>
+  </nav>
+  <div class="model"><i></i><div><small>Assistant engine</small><b id="model">Connecting…</b></div></div>
+</aside>
+<main>
+  <header><span>Workspace <b>/</b> <strong id="crumb">Assistant</strong></span><time id="today"></time></header>
+  <div id="notice" role="status" hidden></div>
+  <section id="assistant">
+    <div class="hero"><div><h1>Your assistant</h1>
+    <p>Ask about a PDF, plan your day, or save something to remember.</p></div><canvas id="wave" width="620" height="300" aria-hidden="true"></canvas></div>
+    <div id="history" aria-live="polite"></div>
+    <form id="compose"><label class="sr" for="message">Your message</label>
+      <textarea id="message" rows="2" maxlength="3000" placeholder="What’s on your mind?" required></textarea>
+      <div class="controls"><label for="context">Context <select id="context"><option value="">Personal workspace</option></select></label>
+        <button id="send" class="primary" type="submit">Send <span aria-hidden="true">↗</span></button></div>
+    </form>
+    <div class="suggestions" aria-label="Suggested prompts">
+      <button data-prompt="Plan my day">Plan my day ↗</button>
+      <button data-prompt="Remember: I prefer short focus sessions">Save a preference ↗</button>
+      <button data-prompt="Remind me in 10 minutes to stretch">Set a reminder ↗</button>
+    </div>
+  </section>
+  <section id="planner" hidden><h1>Planner</h1>
+    <p class="intro">Your tasks, reminders, and saved preferences.</p>
+    <div id="items"></div>
+    <button class="secondary" data-prompt="Add task: ">+ New task</button>
+  </section>
+  <section id="library" hidden><h1>Library</h1>
+    <p class="intro">Add a PDF, then ask questions with page references.</p>
+    <form id="upload"><label for="pdf">Upload a PDF</label><p>Text-based PDFs · Up to 10 MB and 100 pages</p>
+      <input id="pdf" type="file" accept="application/pdf,.pdf" required>
+      <button class="primary" type="submit">Add to library</button></form>
+    <h2>Your documents</h2><div id="docs"></div>
+  </section>
+</main>
+</body></html>

@@ -1,0 +1,74 @@
+[
+  {
+    "question": "Can I enter on a Saturday without booking first?",
+    "relevant_pages": [
+      1
+    ]
+  },
+  {
+    "question": "Where should I go to take a phone call?",
+    "relevant_pages": [
+      2
+    ]
+  },
+  {
+    "question": "How long may I reserve a meeting room?",
+    "relevant_pages": [
+      3
+    ]
+  },
+  {
+    "question": "Who meets a visitor in the lobby?",
+    "relevant_pages": [
+      4
+    ]
+  },
+  {
+    "question": "Where can I lock up my bike?",
+    "relevant_pages": [
+      5
+    ]
+  },
+  {
+    "question": "How many pages can I print each month?",
+    "relevant_pages": [
+      6
+    ]
+  },
+  {
+    "question": "When are leftovers cleared from the refrigerator?",
+    "relevant_pages": [
+      7
+    ]
+  },
+  {
+    "question": "By what time do I return a borrowed monitor adapter?",
+    "relevant_pages": [
+      8
+    ]
+  },
+  {
+    "question": "How long will reception keep a missing scarf?",
+    "relevant_pages": [
+      9
+    ]
+  },
+  {
+    "question": "Which room hosts the Tuesday concentration session?",
+    "relevant_pages": [
+      10
+    ]
+  },
+  {
+    "question": "What is the deadline for submitting a train receipt?",
+    "relevant_pages": [
+      11
+    ]
+  },
+  {
+    "question": "What must I show when picking up a package?",
+    "relevant_pages": [
+      12
+    ]
+  }
+]
